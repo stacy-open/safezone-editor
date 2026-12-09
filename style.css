@@ -51,7 +51,6 @@ html, body {
     will-change: transform;
 }
 
-/* Subtle static ambient pops of orange & yellow */
 .orb-amber {
     width: 520px;
     height: 520px;
@@ -70,7 +69,6 @@ html, body {
     animation: floatSlow 20s ease-in-out infinite alternate-reverse;
 }
 
-/* Cursor-following interactive warm mesh light */
 .orb-cursor {
     width: 620px;
     height: 620px;
@@ -115,7 +113,6 @@ html, body {
 .brand-logo {
     height: 28px;
     width: auto;
-    /* Invert dark PNG logo so it shines cleanly on dark glass */
     filter: brightness(0) invert(1);
     opacity: 0.95;
 }
@@ -230,11 +227,12 @@ hr {
     gap: 7px;
 }
 
+/* FIXED: Forces SVG to pure WHITE when unselected (regardless of original SVG color) */
 .chip-icon {
     width: 15px;
     height: 15px;
-    filter: invert(1);
-    opacity: 0.88;
+    filter: brightness(0) invert(1);
+    opacity: 0.92;
     transition: filter 0.2s, opacity 0.2s;
 }
 
@@ -253,8 +251,9 @@ hr {
                 inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
+/* FIXED: Forces SVG to pure BLACK when selected on yellow chip */
 .platform-chip.selected .chip-icon {
-    filter: none;
+    filter: brightness(0);
     opacity: 1;
 }
 
@@ -397,7 +396,6 @@ select:focus {
     transition: aspect-ratio 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Wide 16:9 adjustment so horizontal video fits comfortably */
 #image-frame.is-landscape {
     width: min(92%, 820px);
     height: auto;
@@ -479,10 +477,11 @@ select:focus {
     border-color: rgba(255, 214, 10, 0.5);
 }
 
+/* FIXED: Forces video player SVGs to pure WHITE regardless of original SVG color */
 .control-icon {
     width: 22px;
     height: 22px;
-    filter: invert(1);
+    filter: brightness(0) invert(1);
     transition: opacity 0.2s, transform 0.15s;
 }
 
