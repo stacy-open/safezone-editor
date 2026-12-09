@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
     <!-- Interactive Cursor-Reactive Mesh Background -->
@@ -33,7 +33,7 @@
 
         <div id="page-content">
             <div id="container">
-                <!-- Frosted Glass Sidebar -->
+                <!-- Frosted Glass Sidebar (Unchanged 1 -> 2 -> 3 Rhythm) -->
                 <aside id="sidebar" class="glass-panel">
                     <h2>Checker controls</h2>
                     
@@ -55,6 +55,7 @@
                         <option value="none">Select a placement...</option>
                     </select>
 
+                    <!-- Smart Spec & Resolution Check Pill -->
                     <div id="spec-badge" class="spec-readout" style="display: none;"></div>
                     
                     <hr>
@@ -63,7 +64,7 @@
                     <div class="upload-container">
                         <label for="image-upload" class="custom-upload-button">Choose file</label> 
                         <input type="file" id="image-upload" accept="image/*,video/*">
-                        <p id="file-status" class="hint file-truncate">No file chosen yet</p>
+                        <p id="file-status" class="hint file-truncate">Or drop file on canvas</p>
                     </div>
                     
                     <button id="reset-button" class="reset-button">Reset canvas</button>
@@ -75,21 +76,49 @@
                         <div id="media-container"></div>
                         
                         <img id="safezone-overlay" src="" alt="Safe zone overlay" style="display: none;">
+
+                        <!-- Hover-Only Contextual Micro-Pills (Invisible until hovering active overlay) -->
+                        <div id="canvas-hover-tools" class="hover-tools" style="display: none;">
+                            <button id="toggle-ui-mode" class="micro-pill" title="Switch between native UI and clean guide lines">
+                                Lines only
+                            </button>
+                            <button id="download-guide-btn" class="micro-pill" title="Download transparent safe-zone PNG for Premiere or Figma">
+                                ↓ Guide PNG
+                            </button>
+                        </div>
                         
                         <div id="initial-placeholder">
                             <p class="welcome-title">Preview your ad safe zones</p>
-                            <p class="small-text">Pick a platform and format on the left to inspect native overlays, or drop in an image or video.</p>
+                            <p class="small-text">Pick a platform on the left, or drag and drop an image or video right onto this glass stage.</p>
                         </div>
                     </div>
                     
-                    <!-- Video Player Controls -->
-                    <div id="video-controls" style="display: none;">
-                        <button id="mute-button" data-muted="true" class="control-button" title="Mute or unmute">
-                            <img src="assets/mute.svg" alt="Mute" class="control-icon mute-icon">
-                        </button>
-                        <button id="play-pause-button" data-state="play" class="control-button" title="Play or pause">
-                            <img id="play-icon" src="assets/play.svg" alt="Play" class="control-icon play-pause-icon">
-                            <img id="pause-icon" src="assets/pause.svg" alt="Pause" class="control-icon play-pause-icon" style="display: none;">
+                    <!-- Unified Apple-Style Floating Glass QA Dock (Hidden until media is loaded) -->
+                    <div id="qa-dock" class="glass-dock" style="display: none;">
+                        <!-- Video Playback & Scrubber Controls (Only shown for video files) -->
+                        <div id="video-controls" class="dock-video-group" style="display: none;">
+                            <button id="play-pause-button" data-state="play" class="dock-icon-btn" title="Play or pause (Space)">
+                                <img id="play-icon" src="assets/play.svg" alt="Play" class="control-icon">
+                                <img id="pause-icon" src="assets/pause.svg" alt="Pause" class="control-icon" style="display: none;">
+                            </button>
+
+                            <input type="range" id="video-scrubber" class="glass-scrubber" min="0" max="100" step="0.1" value="0" title="Scrub timeline (← / → arrows when paused)">
+                            <span id="video-time" class="time-readout">0:00 / 0:00</span>
+
+                            <button id="mute-button" data-muted="true" class="dock-icon-btn" title="Mute or unmute">
+                                <img src="assets/mute.svg" alt="Mute" class="control-icon mute-icon inactive">
+                            </button>
+
+                            <span class="dock-divider"></span>
+                        </div>
+
+                        <!-- One-Click QA Annotated Snapshot Export -->
+                        <button id="snapshot-button" class="dock-action-btn" title="Export current frame with safezone overlay as PNG">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                            <span>Save QA snapshot</span>
                         </button>
                     </div>
                 </main>
@@ -101,6 +130,6 @@
         </footer>
     </div>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
 </body>
 </html>
