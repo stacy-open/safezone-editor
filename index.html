@@ -3,82 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenFrame — Open Partners SafeZone Checker</title>
+    <title>OpenFrame — safezone checker</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/Lark_Frame.png"> 
     
-    <!-- Google Fonts: Anton (Condensed Display) & Poppins (Clean UI) -->
+    <!-- Google Fonts: Inter / Poppins for clean Apple-like geometry -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-    <!-- Ambient Open Partners Brand Glows -->
-    <div class="brand-glow glow-magenta"></div>
-    <div class="brand-glow glow-amber"></div>
+    <!-- Interactive Cursor-Reactive Mesh Background -->
+    <div id="ambient-bg">
+        <div class="mesh-orb orb-amber"></div>
+        <div class="mesh-orb orb-yellow"></div>
+        <div class="mesh-orb orb-cursor" id="cursor-glow"></div>
+    </div>
 
     <div id="wrapper">
-        <header>
-            <img src="assets/OpenFrame_Logo.png" alt="OpenFrame Logo" class="header-logo">
-            <h1>SAFEZONE CHECKER</h1>
-        </header>
+        <!-- Minimal Top-Left Brand Bar (No white header block) -->
+        <div class="top-brand">
+            <img src="assets/OpenFrame_Logo.png" alt="OpenFrame logo" class="brand-logo">
+            <span class="brand-divider"></span>
+            <span class="brand-subtitle">safezone checker</span>
+        </div>
 
         <div id="page-content">
             <div id="container">
-                <aside id="sidebar">
-                    <h2>CONTROLS</h2>
+                <!-- Frosted Glass Sidebar -->
+                <aside id="sidebar" class="glass-panel">
+                    <h2>Checker controls</h2>
                     
-                    <label>1. Select Your Platform:</label>
+                    <label>1. Choose a platform</label>
                     <div id="platform-chips" class="chip-container">
                         <button class="platform-chip" data-platform="meta">
-                            <img src="assets/meta.svg" alt="Meta Icon" class="chip-icon"> Meta
+                            <img src="assets/meta.svg" alt="Meta" class="chip-icon"> Meta
                         </button>
                         <button class="platform-chip" data-platform="tiktok">
-                            <img src="assets/tiktok.svg" alt="TikTok Icon" class="chip-icon"> TikTok
+                            <img src="assets/tiktok.svg" alt="TikTok" class="chip-icon"> TikTok
                         </button>
                         <button class="platform-chip" data-platform="youtube">
-                            <img src="assets/youtube.svg" alt="YouTube Icon" class="chip-icon"> YouTube
+                            <img src="assets/youtube.svg" alt="YouTube" class="chip-icon"> YouTube
                         </button>
                     </div>
 
-                    <label for="format-select">2. Select Your Format:</label>
+                    <label for="format-select">2. Choose a format</label>
                     <select id="format-select" disabled>
-                        <option value="none">Choose a format...</option>
+                        <option value="none">Select a placement...</option>
                     </select>
+
+                    <div id="spec-badge" class="spec-readout" style="display: none;"></div>
                     
                     <hr>
 
-                    <label>3. Upload Your Content:</label>
+                    <label>3. Upload your creative</label>
                     <div class="upload-container">
-                        <label for="image-upload" class="custom-upload-button">Upload Content...</label> 
+                        <label for="image-upload" class="custom-upload-button">Choose file</label> 
                         <input type="file" id="image-upload" accept="image/*,video/*">
-                        <p id="file-status" class="hint file-truncate">Please select your file.</p>
+                        <p id="file-status" class="hint file-truncate">No file chosen yet</p>
                     </div>
                     
-                    <button id="reset-button" class="reset-button">Reset OpenFrame</button>
+                    <button id="reset-button" class="reset-button">Reset canvas</button>
                 </aside>
 
-                <main id="editor-area">
+                <!-- Frosted Glass Stage Area -->
+                <main id="editor-area" class="glass-panel">
                     <div id="image-frame">
                         <div id="media-container"></div>
                         
-                        <img id="safezone-overlay" src="" alt="Safe Zone Overlay" style="display: none;">
+                        <img id="safezone-overlay" src="" alt="Safe zone overlay" style="display: none;">
                         
                         <div id="initial-placeholder">
-                            <p class="display-title">WELCOME TO OPENFRAME</p>
-                            <p class="small-text">Select a platform, choose a format, and upload creative to check safe zones.</p>
+                            <p class="welcome-title">Preview your ad safe zones</p>
+                            <p class="small-text">Pick a platform and format on the left to inspect native overlays, or drop in an image or video.</p>
                         </div>
                     </div>
                     
                     <!-- Video Player Controls -->
                     <div id="video-controls" style="display: none;">
-                        <button id="mute-button" data-muted="true" class="control-button" title="Mute / Unmute">
-                            <img src="assets/mute.svg" alt="Mute/Unmute" class="control-icon mute-icon">
+                        <button id="mute-button" data-muted="true" class="control-button" title="Mute or unmute">
+                            <img src="assets/mute.svg" alt="Mute" class="control-icon mute-icon">
                         </button>
-                        <button id="play-pause-button" data-state="play" class="control-button" title="Play / Pause">
+                        <button id="play-pause-button" data-state="play" class="control-button" title="Play or pause">
                             <img id="play-icon" src="assets/play.svg" alt="Play" class="control-icon play-pause-icon">
                             <img id="pause-icon" src="assets/pause.svg" alt="Pause" class="control-icon play-pause-icon" style="display: none;">
                         </button>
@@ -86,12 +95,12 @@
                 </main>
             </div>
         </div>
+
+        <footer>
+            <p>&copy; 2026 Open Partners. All rights reserved.</p>
+        </footer>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Open Partners. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>
