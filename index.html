@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
     <!-- Interactive Cursor-Reactive Mesh Background -->
@@ -33,9 +33,9 @@
 
         <div id="page-content">
             <div id="container">
-                <!-- Frosted Glass Sidebar (Unchanged 1 -> 2 -> 3 Rhythm) -->
+                <!-- Frosted Glass Sidebar -->
                 <aside id="sidebar" class="glass-panel">
-                    <h2>Checker controls</h2>
+                    <h2>Check your Content</h2>
                     
                     <label>1. Choose a platform</label>
                     <div id="platform-chips" class="chip-container">
@@ -47,6 +47,9 @@
                         </button>
                         <button class="platform-chip" data-platform="youtube">
                             <img src="assets/youtube.svg" alt="YouTube" class="chip-icon"> YouTube
+                        </button>
+                        <button class="platform-chip universal-chip" data-platform="universal">
+                            <span class="sparkle-icon">✦</span> Universal
                         </button>
                     </div>
 
@@ -60,49 +63,83 @@
                     
                     <hr>
 
-                    <label>3. Upload your creative</label>
-                    <div class="upload-container">
+                    <label id="upload-step-label">3. Upload your creative</label>
+
+                    <!-- Hidden File Input (Supports multi-select for Carousels) -->
+                    <input type="file" id="image-upload" accept="image/*,video/*" multiple>
+
+                    <!-- State A: Empty Upload Prompt -->
+                    <div id="upload-empty-state" class="upload-container">
                         <label for="image-upload" class="custom-upload-button">Choose file</label> 
-                        <input type="file" id="image-upload" accept="image/*,video/*">
-                        <p id="file-status" class="hint file-truncate">Or drop file on canvas</p>
+                        <p class="hint">Or drop onto stage</p>
+                    </div>
+
+                    <!-- State B: Official Loaded Asset Pill (Shown once asset is loaded) -->
+                    <div id="upload-loaded-state" class="loaded-asset-box" style="display: none;">
+                        <div class="loaded-asset-pill">
+                            <span class="asset-status-dot"></span>
+                            <span id="loaded-file-name" class="loaded-filename">asset.mp4</span>
+                            <button id="clear-asset-btn" type="button" class="clear-asset-btn" title="Remove uploaded asset">✕</button>
+                        </div>
+                        <div id="carousel-add-row" class="carousel-helper-row" style="display: none;">
+                            <label for="image-upload" class="add-cards-link">+ Add more carousel cards</label>
+                            <span id="carousel-count-text" class="carousel-count-hint">1 card</span>
+                        </div>
                     </div>
                     
-                    <button id="reset-button" class="reset-button">Reset canvas</button>
+                    <button id="reset-button" class="reset-button">Clear All</button>
                 </aside>
 
-                <!-- Frosted Glass Stage Area -->
-                <main id="editor-area" class="glass-panel">
-                    <div id="image-frame">
-                        <div id="media-container"></div>
-                        
-                        <img id="safezone-overlay" src="" alt="Safe zone overlay" style="display: none;">
+                <!-- Frosted Glass Stage Area (With subtle studio grid to eliminate dead space) -->
+                <main id="editor-area" class="glass-panel studio-stage">
+                    <div class="stage-viewport">
+                        <!-- Carousel Left Arrow (Outside/Beside Frame) -->
+                        <button id="carousel-prev" class="carousel-nav-btn prev" style="display: none;" title="Previous card (←)">
+                            ‹
+                        </button>
 
-                        <!-- Hover-Only Contextual Micro-Pills (Invisible until hovering active overlay) -->
-                        <div id="canvas-hover-tools" class="hover-tools" style="display: none;">
-                            <button id="toggle-ui-mode" class="micro-pill" title="Switch between native UI and clean guide lines">
-                                Lines only
-                            </button>
-                            <button id="download-guide-btn" class="micro-pill" title="Download transparent safe-zone PNG for Premiere or Figma">
-                                ↓ Guide PNG
-                            </button>
+                        <div id="image-frame">
+                            <div id="media-container"></div>
+                            
+                            <img id="safezone-overlay" src="" alt="Safe zone overlay" style="display: none;">
+
+                            <!-- Live Carousel Counter Pill (Top-Right inside frame when Carousel active) -->
+                            <div id="carousel-counter-pill" class="carousel-badge" style="display: none;">1 / 1</div>
+
+                            <!-- Hover-Only Contextual Micro-Pills -->
+                            <div id="canvas-hover-tools" class="hover-tools" style="display: none;">
+                                <button id="toggle-ui-mode" class="micro-pill" title="Switch between native UI and clean guide lines">
+                                    Lines only
+                                </button>
+                                <button id="download-guide-btn" class="micro-pill" title="Download transparent safe-zone PNG for Premiere or Figma">
+                                    ↓ Guide PNG
+                                </button>
+                            </div>
+                            
+                            <div id="initial-placeholder">
+                                <p class="welcome-title">Preview your ad safe zones</p>
+                                <p class="small-text">Pick a platform on the left, or drag and drop your creative (or multiple carousel cards) straight onto this stage.</p>
+                            </div>
                         </div>
-                        
-                        <div id="initial-placeholder">
-                            <p class="welcome-title">Preview your ad safe zones</p>
-                            <p class="small-text">Pick a platform on the left, or drag and drop an image or video right onto this glass stage.</p>
-                        </div>
+
+                        <!-- Carousel Right Arrow -->
+                        <button id="carousel-next" class="carousel-nav-btn next" style="display: none;" title="Next card (→)">
+                            ›
+                        </button>
                     </div>
+
+                    <!-- Interactive Carousel Pagination Dots -->
+                    <div id="carousel-dots" class="carousel-dots" style="display: none;"></div>
                     
-                    <!-- Unified Apple-Style Floating Glass QA Dock (Hidden until media is loaded) -->
+                    <!-- Enlarged Apple-Style Floating Glass QA Dock -->
                     <div id="qa-dock" class="glass-dock" style="display: none;">
-                        <!-- Video Playback & Scrubber Controls (Only shown for video files) -->
                         <div id="video-controls" class="dock-video-group" style="display: none;">
                             <button id="play-pause-button" data-state="play" class="dock-icon-btn" title="Play or pause (Space)">
                                 <img id="play-icon" src="assets/play.svg" alt="Play" class="control-icon">
                                 <img id="pause-icon" src="assets/pause.svg" alt="Pause" class="control-icon" style="display: none;">
                             </button>
 
-                            <input type="range" id="video-scrubber" class="glass-scrubber" min="0" max="100" step="0.1" value="0" title="Scrub timeline (← / → arrows when paused)">
+                            <input type="range" id="video-scrubber" class="glass-scrubber" min="0" max="100" step="0.05" value="0" title="Scrub timeline">
                             <span id="video-time" class="time-readout">0:00 / 0:00</span>
 
                             <button id="mute-button" data-muted="true" class="dock-icon-btn" title="Mute or unmute">
@@ -112,13 +149,13 @@
                             <span class="dock-divider"></span>
                         </div>
 
-                        <!-- One-Click QA Annotated Snapshot Export -->
-                        <button id="snapshot-button" class="dock-action-btn" title="Export current frame with safezone overlay as PNG">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Renamed & Enlarged Screenshot Button -->
+                        <button id="snapshot-button" class="dock-action-btn" title="Save current frame with safezone overlay as PNG">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                                 <circle cx="12" cy="13" r="4"></circle>
                             </svg>
-                            <span>Save QA snapshot</span>
+                            <span>Screenshot</span>
                         </button>
                     </div>
                 </main>
@@ -130,6 +167,6 @@
         </footer>
     </div>
 
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
 </body>
 </html>
