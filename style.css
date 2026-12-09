@@ -1,174 +1,265 @@
 /* ------------------------------------------- */
-/* --- 1. GLOBAL STYLES & BRANDING (DARK MODE/GOLD) --- */
+/* --- 1. OPEN PARTNERS BRAND TOKENS --- */
 /* ------------------------------------------- */
 :root {
-    --brand-primary: #FFC600;        /* Vibrant Gold/Yellow */
-    --background-dark: #1e1e1e;    /* Deep black/dark grey background */
-    --background-sidebar: #282828; /* Slightly lighter dark for sidebar */
-    --color-text-light: #f5f5f5;    /* Light text for contrast */
-    --color-text-muted: #aaaaaa;    /* Muted text for hints */
-    --color-border: #404040;        /* Soft dark border/separator */
-    --color-white: #FFFFFF;         /* Pure white for header/accents */
-    --radius-large: 15px;            /* Corner radius */
-    --radius-small: 8px;            /* Button/Chip radius */
+    --brand-yellow: #FFF518;       /* Signature Open Partners Neon Yellow */
+    --brand-magenta: #FF2A85;      /* Ambient Slide Glow Pink/Magenta */
+    --brand-amber: #FF8C00;        /* Ambient Slide Glow Warm Amber */
+    --bg-obsidian: #111111;        /* Deep Black Canvas */
+    --bg-panel: rgba(26, 26, 28, 0.82); /* Frosted Glass Panel */
+    --bg-input: rgba(15, 15, 17, 0.85);
+    --text-primary: #FFFFFF;
+    --text-muted: #A1A1AA;
+    --border-glass: rgba(255, 255, 255, 0.14);
+    --font-display: 'Anton', Impact, sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    --radius-large: 16px;
+    --radius-small: 8px;
 }
 
-/* STICKY FOOTER SETUP */
+/* Sticky Footer & Base Reset */
 html, body {
     height: 100%;
     margin: 0;
 }
+
 #wrapper {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    position: relative;
+    z-index: 1;
 }
+
 #page-content {
     flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 body {
-    font-family: 'Poppins', sans-serif; 
-    background-color: var(--background-dark);
-    color: var(--color-text-light);
-    line-height: 1.6;
+    font-family: var(--font-body);
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow-x: hidden;
+    position: relative;
 }
 
-/* --- Header & Branding (Flipped to White & Vertical Stack) --- */
+/* ------------------------------------------- */
+/* --- 2. AMBIENT BRAND GLOWS (SLIDE INSPIRED) --- */
+/* ------------------------------------------- */
+.brand-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.24;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow-magenta {
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, var(--brand-magenta), transparent 70%);
+    bottom: -120px;
+    left: -120px;
+}
+
+.glow-amber {
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, var(--brand-amber), transparent 70%);
+    top: 12%;
+    right: -160px;
+}
+
+/* ------------------------------------------- */
+/* --- 3. HEADER --- */
+/* ------------------------------------------- */
 header {
-    background-color: var(--color-white); 
-    color: var(--background-dark);        
-    padding: 15px 20px;
+    background-color: #FFFFFF;
+    color: var(--bg-obsidian);
+    padding: 16px 24px 14px 24px;
     text-align: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
+    border-bottom: 4px solid var(--brand-yellow);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
 }
 
 .header-logo {
-    width: 300px; 
+    width: 155px;
     height: auto;
-    margin: 0; 
+    margin: 0;
 }
 
 h1 {
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 1.5px;
     margin: 0;
-    font-size: 1.3em; 
-    color: var(--background-dark); 
+    font-size: 1.35em;
+    color: var(--bg-obsidian);
+    text-transform: uppercase;
 }
 
-/* SIDEBAR HEADLINE STYLE */
+/* Sidebar Display Headline */
 h2 {
-    color: var(--color-text-light);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.65em;
+    letter-spacing: 1px;
+    color: var(--brand-yellow);
     margin-top: 0;
-    margin-bottom: 25px;
-    font-weight: 700;
-    font-size: 1.2em;
-    letter-spacing: 0;
-    border-bottom: 2px solid var(--brand-primary); 
+    margin-bottom: 22px;
     padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-glass);
+    text-transform: uppercase;
 }
 
 hr {
     border: 0;
-    border-top: 1px solid var(--color-border);
-    margin: 30px 0;
+    border-top: 1px solid var(--border-glass);
+    margin: 28px 0;
 }
 
 /* ------------------------------------------- */
-/* --- 2. LAYOUT & CONTAINERS --- */
+/* --- 4. FROSTED GLASS WORKSPACE --- */
 /* ------------------------------------------- */
 #container {
     display: flex;
+    width: calc(100% - 48px);
     max-width: 1400px;
-    margin: 30px auto;
-    background: var(--background-dark);
-    border-radius: var(--radius-large); 
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4); 
-    flex-grow: 1; 
-    overflow: hidden; 
+    margin: 32px auto;
+    background: var(--bg-panel);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-large);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    flex-grow: 1;
+    overflow: hidden;
 }
 
 #sidebar {
-    width: 380px;
-    padding: 35px;
-    background-color: var(--background-sidebar);
-    border-right: 1px solid var(--color-border);
+    width: 370px;
+    flex-shrink: 0;
+    padding: 34px;
+    background: rgba(18, 18, 20, 0.72);
+    border-right: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
 }
 
 #editor-area {
     flex-grow: 1;
-    padding: 35px;
+    padding: 36px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
 }
 
 /* ------------------------------------------- */
-/* --- 3. FORM ELEMENTS --- */
+/* --- 5. FORM CONTROLS & CHIPS --- */
 /* ------------------------------------------- */
 label {
     display: block;
     font-weight: 600;
-    margin-top: 25px;
+    margin-top: 22px;
     margin-bottom: 10px;
-    font-size: 0.9em;
-    color: var(--color-text-light);
+    font-size: 0.88em;
+    letter-spacing: 0.3px;
+    color: var(--text-primary);
 }
 
 select {
     display: block;
     width: 100%;
-    padding: 12px 15px;
+    padding: 12px 16px;
     margin-bottom: 10px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-large); 
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-small);
     box-sizing: border-box;
-    font-size: 1em;
-    background-color: var(--background-dark); 
-    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: 0.95em;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
     appearance: none;
-    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23FFF518" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
     background-repeat: no-repeat;
     background-position: right 15px top 50%;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 select:disabled {
-    opacity: 0.6;
+    opacity: 0.45;
     cursor: not-allowed;
 }
 
 select:focus {
-    border-color: var(--brand-primary); 
-    box-shadow: 0 0 0 2px rgba(255, 198, 0, 0.3);
+    border-color: var(--brand-yellow);
+    box-shadow: 0 0 0 2px rgba(255, 245, 24, 0.25);
     outline: none;
 }
 
-.hint {
-    font-size: 0.8em;
-    color: var(--color-text-muted);
-    margin-top: 5px;
-    margin-bottom: 10px;
+/* Platform Choice Chips */
+.chip-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
-/* FILE NAME TRUNCATION */
-.file-truncate {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 170px; 
-    margin: 0;
+.platform-chip {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 12px;
+    font-family: var(--font-body);
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-small);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
+.chip-icon {
+    width: 15px;
+    height: 15px;
+    filter: invert(1);
+    transition: filter 0.2s;
+}
+
+.platform-chip:hover {
+    border-color: var(--brand-yellow);
+    background-color: rgba(255, 245, 24, 0.08);
+}
+
+.platform-chip.selected {
+    background-color: var(--brand-yellow);
+    color: var(--bg-obsidian);
+    border-color: var(--brand-yellow);
+    box-shadow: 0 0 14px rgba(255, 245, 24, 0.35);
+}
+
+.platform-chip.selected .chip-icon {
+    filter: none;
+}
+
+/* File Upload Control */
 .upload-container {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 20px;
 }
 
@@ -182,115 +273,81 @@ select:focus {
 
 .custom-upload-button {
     display: inline-block !important;
-    padding: 8px 15px;
-    background-color: var(--brand-primary);
-    color: var(--background-dark) !important;
+    padding: 9px 14px;
+    background-color: var(--brand-yellow);
+    color: var(--bg-obsidian) !important;
     cursor: pointer;
     border-radius: var(--radius-small);
-    font-size: 0.9em;
+    font-size: 0.82em;
     font-weight: 700;
     text-transform: uppercase;
-    transition: background-color 0.2s;
+    letter-spacing: 0.4px;
+    transition: transform 0.15s, box-shadow 0.2s;
     margin: 0 !important;
+    flex-shrink: 0;
 }
+
 .custom-upload-button:hover {
-    background-color: #ffda6a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(255, 245, 24, 0.35);
 }
 
-#file-status {
-    font-style: italic;
+.hint {
+    font-size: 0.82em;
+    color: var(--text-muted);
+}
+
+.file-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 175px;
     margin: 0;
-    font-size: 0.85em;
-    color: var(--color-text-muted);
+    font-style: italic;
 }
 
-/* --- PLATFORM CHOICE CHIPS STYLING --- */
-.chip-container {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.platform-chip {
-    padding: 10px 18px;
-    font-size: 1em;
-    font-weight: 600;
-    cursor: pointer;
-    background-color: var(--background-dark);
-    color: var(--color-text-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-small);
-    transition: all 0.2s ease;
-    
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.chip-icon {
-    width: 16px;
-    height: 16px;
-    /* FIX: Remove filter here, as SVGs are already white (for dark background) */
-    /* filter: invert(1); */
-    transition: filter 0.2s;
-}
-
-.platform-chip:hover {
-    border-color: var(--brand-primary);
-    background-color: var(--background-sidebar);
-}
-
-.platform-chip.selected {
-    background-color: var(--brand-primary);
-    color: var(--background-dark);
-    border-color: var(--brand-primary);
-    box-shadow: 0 0 5px rgba(255, 198, 0, 0.5);
-}
-.platform-chip.selected .chip-icon {
-    /* FIX: Add invert filter here to turn the WHITE SVG to BLACK (for gold background) */
-    filter: invert(1); 
-}
-
-/* --- RESET BUTTON --- */
+/* Reset Button */
 .reset-button {
     width: 100%;
     padding: 12px;
-    margin-top: 50px;
+    margin-top: auto;
     background: transparent;
-    color: #e85858;
-    border: 1px solid #e85858;
-    border-radius: var(--radius-large);
-    font-size: 1em;
+    color: #FF5C5C;
+    border: 1px solid rgba(255, 92, 92, 0.5);
+    border-radius: var(--radius-small);
+    font-family: var(--font-body);
+    font-size: 0.92em;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .reset-button:hover {
-    background: #e85858;
-    color: white;
+    background: #FF5C5C;
+    border-color: #FF5C5C;
+    color: #FFFFFF;
 }
 
-
 /* ------------------------------------------- */
-/* --- 5. PREVIEW STACKING & VIDEO CONTROLS --- */
+/* --- 6. PREVIEW FRAME & VIDEO CONTROLS --- */
 /* ------------------------------------------- */
 #image-frame {
-    position: relative; 
-    width: 90%; 
-    max-width: 750px; 
-    aspect-ratio: 1/1; 
-    background-color: var(--background-sidebar);
-    border: 1px solid var(--color-border);
+    position: relative;
+    width: 90%;
+    max-width: 720px;
+    max-height: 72vh;
+    aspect-ratio: 1/1;
+    background-color: rgba(12, 12, 14, 0.9);
+    border: 1px solid var(--border-glass);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    overflow: hidden; 
-    border-radius: var(--radius-large); 
-    box-shadow: 0 0 20px rgba(0,0,0,0.2);
-    min-height: 400px;
-    
-    margin-bottom: 15px; 
+    overflow: hidden;
+    border-radius: var(--radius-large);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    min-height: 380px;
+    margin-bottom: 14px;
 }
 
 #media-container {
@@ -301,19 +358,18 @@ select:focus {
     height: 100%;
 }
 
-/* Styling for the dynamically created media element (img or video) */
 .user-media {
-    position: absolute; 
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: none; 
+    display: none;
 }
 
 #safezone-overlay {
-    position: absolute; 
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
@@ -323,64 +379,95 @@ select:focus {
     pointer-events: none;
 }
 
-/* Placeholder for when no media is loaded */
+/* Welcome Placeholder */
 #initial-placeholder {
-    position: absolute; 
-    /* FIX: Removed z-index to allow content to naturally stack above it */
+    position: relative;
+    z-index: 5;
     text-align: center;
-    color: var(--color-text-muted);
-}
-#initial-placeholder p {
-    font-size: 1.2em;
-    font-weight: 500;
-    margin: 5px;
-}
-#initial-placeholder .small-text {
-    font-size: 0.9em;
+    padding: 24px;
 }
 
-/* VIDEO CONTROLS STYLING */
+#initial-placeholder .display-title {
+    font-family: var(--font-display);
+    font-size: 2.2em;
+    letter-spacing: 1.5px;
+    color: var(--brand-yellow);
+    margin: 0 0 6px 0;
+    line-height: 1.1;
+}
+
+#initial-placeholder .small-text {
+    font-size: 0.92em;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Video Player Controls */
 #video-controls {
-    width: 90%; 
-    max-width: 750px;
+    width: 90%;
+    max-width: 720px;
     display: flex;
-    justify-content: flex-end; /* Right align the controls */
-    gap: 15px;
-    padding: 10px 0;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 6px 0;
 }
 
 .control-button {
-    background: none;
-    border: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-small);
     cursor: pointer;
-    padding: 0;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.control-button:hover {
+    border-color: var(--brand-yellow);
+    background: rgba(255, 245, 24, 0.12);
 }
 
 .control-icon {
-    /* FIX: Make icons larger and white */
-    width: 32px; /* Increased size */
-    height: 32px; /* Increased size */
-    /* REMOVED filter: invert(1) because SVGs are already white. */
-    transition: opacity 0.2s, transform 0.1s;
+    width: 24px;
+    height: 24px;
+    filter: invert(1);
+    transition: opacity 0.2s, transform 0.15s;
 }
 
-/* Mute Control Specific Styles */
 .mute-icon.inactive {
-    opacity: 0.5; /* Opacity reduced when inactive (muted) */
+    opacity: 0.45;
 }
 
 .control-button:hover .control-icon {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
 /* ------------------------------------------- */
-/* --- 6. FOOTER (STICKY POSITIONING) --- */
+/* --- 7. FOOTER --- */
 /* ------------------------------------------- */
 footer {
-    padding: 15px;
-    font-size: 0.75em;
-    color: var(--color-text-muted);
-    background-color: #111;
+    padding: 16px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background-color: rgba(10, 10, 12, 0.95);
+    border-top: 1px solid var(--border-glass);
     text-align: center;
-    margin-top: auto; 
+    margin-top: auto;
+}
+
+/* Responsive Stacking for Smaller Screens */
+@media (max-width: 900px) {
+    #container {
+        flex-direction: column;
+    }
+    #sidebar {
+        width: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-glass);
+    }
+    .reset-button {
+        margin-top: 24px;
+    }
 }
