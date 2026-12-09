@@ -4,10 +4,11 @@
 :root {
     --accent-yellow: #FFD60A;
     --accent-orange: #FF7A00;
+    --accent-green: #30D158;
     --bg-black: #050507;
     --glass-fill: rgba(24, 24, 28, 0.52);
     --glass-fill-elevated: rgba(255, 255, 255, 0.055);
-    --glass-fill-hover: rgba(255, 255, 255, 0.09);
+    --glass-fill-hover: rgba(255, 255, 255, 0.095);
     --glass-border: rgba(255, 255, 255, 0.12);
     --glass-highlight: rgba(255, 255, 255, 0.22);
     --text-primary: rgba(255, 255, 255, 0.94);
@@ -166,7 +167,7 @@ html, body {
 
 #editor-area {
     flex-grow: 1;
-    padding: 32px;
+    padding: 28px 32px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -227,7 +228,6 @@ hr {
     gap: 7px;
 }
 
-/* FIXED: Forces SVG to pure WHITE when unselected (regardless of original SVG color) */
 .chip-icon {
     width: 15px;
     height: 15px;
@@ -251,7 +251,6 @@ hr {
                 inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* FIXED: Forces SVG to pure BLACK when selected on yellow chip */
 .platform-chip.selected .chip-icon {
     filter: brightness(0);
     opacity: 1;
@@ -265,7 +264,7 @@ select {
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--radius-md);
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     background-color: rgba(255, 255, 255, 0.055);
     color: var(--text-primary);
     appearance: none;
@@ -291,16 +290,41 @@ select:focus {
     outline: none;
 }
 
-/* Live Pixel Spec Readout Pill */
+/* Smart Spec & Resolution Check Pill */
 .spec-readout {
     margin-top: 12px;
     padding: 10px 13px;
     border-radius: var(--radius-sm);
-    background: rgba(255, 214, 10, 0.07);
-    border: 1px solid rgba(255, 214, 10, 0.2);
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.77rem;
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.25s ease;
+}
+
+.spec-readout .health-line {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.spec-readout.status-pass {
+    background: rgba(48, 209, 88, 0.08);
+    border-color: rgba(48, 209, 88, 0.28);
+}
+
+.spec-readout.status-pass .health-line {
+    color: #4AE072;
+}
+
+.spec-readout.status-warn {
+    background: rgba(255, 159, 10, 0.1);
+    border-color: rgba(255, 159, 10, 0.36);
+}
+
+.spec-readout.status-warn .health-line {
+    color: #FFB340;
 }
 
 /* Upload Button & File Name */
@@ -348,7 +372,7 @@ select:focus {
     white-space: nowrap;
     max-width: 170px;
     margin: 0;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     color: var(--text-secondary);
 }
 
@@ -375,11 +399,11 @@ select:focus {
 }
 
 /* ------------------------------------------- */
-/* --- 6. PREVIEW FRAME & VIDEO CONTROLS   --- */
+/* --- 6. PREVIEW STAGE & HOVER PILLS      --- */
 /* ------------------------------------------- */
 #image-frame {
     position: relative;
-    height: min(72vh, 760px);
+    height: min(70vh, 740px);
     max-width: 100%;
     aspect-ratio: 1/1;
     background: rgba(8, 8, 11, 0.72);
@@ -393,7 +417,20 @@ select:focus {
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    transition: aspect-ratio 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+        aspect-ratio 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Drag-and-Drop Active Glow State */
+#image-frame.drag-active {
+    border-color: rgba(255, 214, 10, 0.85);
+    box-shadow:
+        0 0 0 4px rgba(255, 214, 10, 0.16),
+        0 24px 60px rgba(0, 0, 0, 0.7);
+    transform: scale(1.008);
 }
 
 #image-frame.is-landscape {
@@ -425,13 +462,60 @@ select:focus {
     pointer-events: none;
 }
 
+/* Hover-Only Micro Tools (Hidden at rest, soft fade-in on stage hover) */
+.hover-tools {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#image-frame:hover .hover-tools {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.micro-pill {
+    background: rgba(18, 18, 22, 0.68);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    transition: all 0.18s ease;
+}
+
+.micro-pill:hover {
+    background: rgba(34, 34, 40, 0.88);
+    border-color: rgba(255, 214, 10, 0.55);
+    color: #FFFFFF;
+}
+
+.micro-pill.active-pill {
+    background: rgba(255, 214, 10, 0.2);
+    border-color: rgba(255, 214, 10, 0.65);
+    color: var(--accent-yellow);
+}
+
 /* Welcome Glass Text */
 #initial-placeholder {
     position: relative;
     z-index: 5;
     text-align: center;
-    max-width: 340px;
+    max-width: 350px;
     padding: 24px;
+    pointer-events: none;
 }
 
 #initial-placeholder .welcome-title {
@@ -448,39 +532,52 @@ select:focus {
     margin: 0;
 }
 
-/* Glass Video Controls */
-#video-controls {
-    width: 100%;
-    max-width: 720px;
-    display: flex;
-    justify-content: flex-end;
+/* ------------------------------------------- */
+/* --- 7. FLOATING APPLE GLASS QA DOCK     --- */
+/* ------------------------------------------- */
+.glass-dock {
+    margin-top: 16px;
+    padding: 8px 12px;
+    background: rgba(28, 28, 34, 0.62);
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
     gap: 10px;
-    padding-top: 14px;
+    max-width: 100%;
 }
 
-.control-button {
-    background: var(--glass-fill-elevated);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-sm);
+.dock-video-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dock-icon-btn {
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
     cursor: pointer;
-    padding: 9px 11px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: background-color 0.18s ease;
 }
 
-.control-button:hover {
-    background: var(--glass-fill-hover);
-    border-color: rgba(255, 214, 10, 0.5);
+.dock-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
-/* FIXED: Forces video player SVGs to pure WHITE regardless of original SVG color */
 .control-icon {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
     filter: brightness(0) invert(1);
     transition: opacity 0.2s, transform 0.15s;
 }
@@ -489,12 +586,82 @@ select:focus {
     opacity: 0.45;
 }
 
-.control-button:hover .control-icon {
-    transform: scale(1.08);
+/* Minimal Apple Scrubber Slider */
+.glass-scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    cursor: pointer;
+}
+
+.glass-scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.glass-scrubber::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.glass-scrubber::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.time-readout {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+    min-width: 72px;
+    text-align: center;
+}
+
+.dock-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.14);
+    margin: 0 2px;
+}
+
+.dock-action-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+}
+
+.dock-action-btn:hover {
+    background: rgba(255, 214, 10, 0.16);
+    border-color: rgba(255, 214, 10, 0.55);
+    color: #FFFFFF;
 }
 
 /* ------------------------------------------- */
-/* --- 7. FOOTER & RESPONSIVE              --- */
+/* --- 8. FOOTER & RESPONSIVE              --- */
 /* ------------------------------------------- */
 footer {
     padding: 18px 0 6px 0;
@@ -521,6 +688,18 @@ footer p {
         height: auto;
         width: 100%;
         max-width: 440px;
+    }
+    .glass-dock {
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 18px;
+    }
+    .glass-scrubber {
+        width: 110px;
+    }
+    .hover-tools {
+        opacity: 1;
+        transform: none;
     }
     .reset-button {
         margin-top: 20px;
