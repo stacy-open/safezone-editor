@@ -6,12 +6,12 @@
     --accent-orange: #FF7A00;
     --accent-green: #30D158;
     --bg-black: #050507;
-    --glass-fill: rgba(24, 24, 28, 0.52);
-    --glass-fill-elevated: rgba(255, 255, 255, 0.055);
-    --glass-fill-hover: rgba(255, 255, 255, 0.095);
+    --glass-fill: rgba(24, 24, 28, 0.56);
+    --glass-fill-elevated: rgba(255, 255, 255, 0.06);
+    --glass-fill-hover: rgba(255, 255, 255, 0.105);
     --glass-border: rgba(255, 255, 255, 0.12);
     --glass-highlight: rgba(255, 255, 255, 0.22);
-    --text-primary: rgba(255, 255, 255, 0.94);
+    --text-primary: rgba(255, 255, 255, 0.95);
     --text-secondary: rgba(255, 255, 255, 0.56);
     --radius-xl: 24px;
     --radius-md: 14px;
@@ -41,7 +41,7 @@ html, body {
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 0%, rgba(255, 140, 0, 0.06), transparent 55%),
+    background: radial-gradient(circle at 50% 0%, rgba(255, 140, 0, 0.07), transparent 55%),
                 var(--bg-black);
 }
 
@@ -53,8 +53,8 @@ html, body {
 }
 
 .orb-amber {
-    width: 520px;
-    height: 520px;
+    width: 560px;
+    height: 560px;
     background: radial-gradient(circle, rgba(255, 115, 0, 0.22) 0%, rgba(255, 115, 0, 0) 70%);
     bottom: -140px;
     left: -100px;
@@ -62,17 +62,17 @@ html, body {
 }
 
 .orb-yellow {
-    width: 460px;
-    height: 460px;
-    background: radial-gradient(circle, rgba(255, 214, 10, 0.16) 0%, rgba(255, 214, 10, 0) 70%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 214, 10, 0.17) 0%, rgba(255, 214, 10, 0) 70%);
     top: -120px;
     right: -80px;
     animation: floatSlow 20s ease-in-out infinite alternate-reverse;
 }
 
 .orb-cursor {
-    width: 620px;
-    height: 620px;
+    width: 640px;
+    height: 640px;
     top: 0;
     left: 0;
     background: radial-gradient(
@@ -91,7 +91,7 @@ html, body {
 }
 
 /* ------------------------------------------- */
-/* --- 3. TOP-LEFT BRANDING & PAGE SHELL   --- */
+/* --- 3. FULL-BLEED BALANCED SHELL        --- */
 /* ------------------------------------------- */
 #wrapper {
     position: relative;
@@ -99,20 +99,20 @@ html, body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    max-width: 1440px;
+    max-width: 1520px;
     margin: 0 auto;
-    padding: 24px 32px 16px 32px;
+    padding: 18px 26px 12px 26px;
 }
 
 .top-brand {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 4px 4px 20px 4px;
+    padding: 2px 4px 14px 4px;
 }
 
 .brand-logo {
-    height: 28px;
+    height: 27px;
     width: auto;
     filter: brightness(0) invert(1);
     opacity: 0.95;
@@ -125,14 +125,14 @@ html, body {
 }
 
 .brand-subtitle {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 400;
     color: var(--text-secondary);
     letter-spacing: -0.01em;
 }
 
 /* ------------------------------------------- */
-/* --- 4. GLASSMORPHISM PANELS & LAYOUT    --- */
+/* --- 4. GLASSMORPHISM PANELS & STAGE     --- */
 /* ------------------------------------------- */
 #page-content {
     flex-grow: 1;
@@ -141,7 +141,7 @@ html, body {
 
 #container {
     display: flex;
-    gap: 24px;
+    gap: 20px;
     width: 100%;
     align-items: stretch;
 }
@@ -158,31 +158,38 @@ html, body {
 }
 
 #sidebar {
-    width: 360px;
+    width: 370px;
     flex-shrink: 0;
-    padding: 30px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
 }
 
-#editor-area {
+/* Subtle Apple Studio Dot-Grid & Center Vignette so stage never feels like empty dead space */
+#editor-area.studio-stage {
     flex-grow: 1;
-    padding: 28px 32px;
+    padding: 22px 28px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 76vh;
+    min-height: 82vh;
+    position: relative;
+    background-image:
+        radial-gradient(circle at 50% 46%, rgba(255, 200, 40, 0.055) 0%, rgba(0, 0, 0, 0) 62%),
+        radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+    background-size: 100% 100%, 26px 26px;
+    background-position: center center;
 }
 
 /* ------------------------------------------- */
-/* --- 5. TYPOGRAPHY & CONTROLS            --- */
+/* --- 5. SIDEBAR TYPOGRAPHY & CONTROLS    --- */
 /* ------------------------------------------- */
 h2 {
-    font-size: 1.15rem;
+    font-size: 1.18rem;
     font-weight: 500;
     color: var(--text-primary);
-    margin: 0 0 18px 0;
+    margin: 0 0 16px 0;
     padding-bottom: 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     letter-spacing: -0.01em;
@@ -191,7 +198,7 @@ h2 {
 label {
     display: block;
     font-weight: 500;
-    margin-top: 18px;
+    margin-top: 16px;
     margin-bottom: 9px;
     font-size: 0.86rem;
     color: var(--text-secondary);
@@ -200,19 +207,19 @@ label {
 hr {
     border: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    margin: 24px 0 10px 0;
+    margin: 22px 0 8px 0;
 }
 
-/* Platform Choice Chips */
+/* 2x2 Clean Grid for 4 Platform Chips (Meta, TikTok, YouTube, Universal) */
 .chip-container {
-    display: flex;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
 }
 
 .platform-chip {
-    flex: 1;
     justify-content: center;
-    padding: 10px 12px;
+    padding: 11px 12px;
     font-family: inherit;
     font-size: 0.88rem;
     font-weight: 500;
@@ -225,7 +232,7 @@ hr {
     transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
 }
 
 .chip-icon {
@@ -234,6 +241,13 @@ hr {
     filter: brightness(0) invert(1);
     opacity: 0.92;
     transition: filter 0.2s, opacity 0.2s;
+}
+
+.sparkle-icon {
+    font-size: 0.95rem;
+    line-height: 1;
+    color: var(--accent-yellow);
+    transition: color 0.2s;
 }
 
 .platform-chip:hover {
@@ -254,6 +268,10 @@ hr {
 .platform-chip.selected .chip-icon {
     filter: brightness(0);
     opacity: 1;
+}
+
+.platform-chip.selected .sparkle-icon {
+    color: #0B0B0E;
 }
 
 /* Glass Select Dropdown */
@@ -293,13 +311,13 @@ select:focus {
 /* Smart Spec & Resolution Check Pill */
 .spec-readout {
     margin-top: 12px;
-    padding: 10px 13px;
+    padding: 11px 13px;
     border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.77rem;
     line-height: 1.48;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.82);
     transition: all 0.25s ease;
 }
 
@@ -327,14 +345,7 @@ select:focus {
     color: #FFB340;
 }
 
-/* Upload Button & File Name */
-.upload-container {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
+/* Upload Empty State & Official Loaded Asset Pill */
 #image-upload {
     opacity: 0;
     position: absolute;
@@ -343,10 +354,17 @@ select:focus {
     height: 0.1px;
 }
 
+.upload-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
 .custom-upload-button {
     display: inline-flex !important;
     align-items: center;
-    padding: 10px 16px;
+    padding: 10px 18px;
     background: rgba(255, 255, 255, 0.1);
     color: var(--text-primary) !important;
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -366,17 +384,100 @@ select:focus {
     transform: translateY(-1px);
 }
 
-.file-truncate {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 170px;
+.hint {
     margin: 0;
     font-size: 0.81rem;
     color: var(--text-secondary);
 }
 
-/* Reset Button */
+/* Official Loaded Asset Rounded Rectangle Card */
+.loaded-asset-box {
+    margin-bottom: 18px;
+}
+
+.loaded-asset-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px 10px 14px;
+    background: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 214, 10, 0.34);
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.asset-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-yellow);
+    box-shadow: 0 0 8px rgba(255, 214, 10, 0.8);
+    flex-shrink: 0;
+}
+
+.loaded-filename {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.clear-asset-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.78rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+
+.clear-asset-btn:hover {
+    background: rgba(255, 90, 90, 0.25);
+    border-color: rgba(255, 100, 100, 0.55);
+    color: #FFFFFF;
+}
+
+.carousel-helper-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 0 4px;
+}
+
+.add-cards-link {
+    margin: 0 !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    color: var(--accent-yellow) !important;
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+.add-cards-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.carousel-count-hint {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+/* Clear All Button */
 .reset-button {
     width: 100%;
     padding: 11px;
@@ -399,18 +500,26 @@ select:focus {
 }
 
 /* ------------------------------------------- */
-/* --- 6. PREVIEW STAGE & HOVER PILLS      --- */
+/* --- 6. PREVIEW STAGE & CAROUSEL UI      --- */
 /* ------------------------------------------- */
+.stage-viewport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+}
+
 #image-frame {
     position: relative;
-    height: min(70vh, 740px);
+    height: min(75vh, 800px);
     max-width: 100%;
     aspect-ratio: 1/1;
-    background: rgba(8, 8, 11, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(10, 10, 14, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 22px;
     box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 24px 64px rgba(0, 0, 0, 0.65),
         inset 0 1px 0 rgba(255, 255, 255, 0.16);
     display: flex;
     flex-direction: column;
@@ -424,17 +533,16 @@ select:focus {
         transform 0.2s ease;
 }
 
-/* Drag-and-Drop Active Glow State */
 #image-frame.drag-active {
     border-color: rgba(255, 214, 10, 0.85);
     box-shadow:
-        0 0 0 4px rgba(255, 214, 10, 0.16),
+        0 0 0 4px rgba(255, 214, 10, 0.18),
         0 24px 60px rgba(0, 0, 0, 0.7);
     transform: scale(1.008);
 }
 
 #image-frame.is-landscape {
-    width: min(92%, 820px);
+    width: min(92%, 900px);
     height: auto;
 }
 
@@ -462,7 +570,81 @@ select:focus {
     pointer-events: none;
 }
 
-/* Hover-Only Micro Tools (Hidden at rest, soft fade-in on stage hover) */
+/* Carousel Navigation Arrows & Counter */
+.carousel-nav-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(28, 28, 34, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.carousel-nav-btn:hover:not(:disabled) {
+    background: rgba(255, 214, 10, 0.22);
+    border-color: rgba(255, 214, 10, 0.65);
+    transform: scale(1.06);
+}
+
+.carousel-nav-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.carousel-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 18;
+    background: rgba(15, 15, 18, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.26);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.carousel-dot.active {
+    width: 20px;
+    border-radius: 999px;
+    background: var(--accent-yellow);
+}
+
+/* Hover-Only Micro Tools */
 .hover-tools {
     position: absolute;
     top: 14px;
@@ -481,15 +663,15 @@ select:focus {
 }
 
 .micro-pill {
-    background: rgba(18, 18, 22, 0.68);
+    background: rgba(18, 18, 22, 0.72);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
     padding: 6px 13px;
     font-family: inherit;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     font-weight: 500;
     cursor: pointer;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
@@ -497,7 +679,7 @@ select:focus {
 }
 
 .micro-pill:hover {
-    background: rgba(34, 34, 40, 0.88);
+    background: rgba(34, 34, 40, 0.9);
     border-color: rgba(255, 214, 10, 0.55);
     color: #FFFFFF;
 }
@@ -513,7 +695,7 @@ select:focus {
     position: relative;
     z-index: 5;
     text-align: center;
-    max-width: 350px;
+    max-width: 360px;
     padding: 24px;
     pointer-events: none;
 }
@@ -533,67 +715,69 @@ select:focus {
 }
 
 /* ------------------------------------------- */
-/* --- 7. FLOATING APPLE GLASS QA DOCK     --- */
+/* --- 7. ENLARGED APPLE GLASS QA DOCK     --- */
 /* ------------------------------------------- */
 .glass-dock {
     margin-top: 16px;
-    padding: 8px 12px;
-    background: rgba(28, 28, 34, 0.62);
+    padding: 10px 16px;
+    background: rgba(28, 28, 34, 0.72);
     backdrop-filter: blur(28px) saturate(170%);
     -webkit-backdrop-filter: blur(28px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 999px;
     box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        0 14px 36px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
     max-width: 100%;
 }
 
 .dock-video-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 13px;
 }
 
 .dock-icon-btn {
-    background: transparent;
-    border: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 50%;
-    width: 32px;
-    height: 32px;
+    width: 42px;
+    height: 42px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.18s ease;
+    transition: all 0.18s ease;
 }
 
 .dock-icon-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 214, 10, 0.45);
+    transform: scale(1.05);
 }
 
 .control-icon {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     filter: brightness(0) invert(1);
     transition: opacity 0.2s, transform 0.15s;
 }
 
 .mute-icon.inactive {
-    opacity: 0.45;
+    opacity: 0.42;
 }
 
-/* Minimal Apple Scrubber Slider */
+/* Enlarged Easy-Grab Timeline Scrubber */
 .glass-scrubber {
     -webkit-appearance: none;
     appearance: none;
-    width: 150px;
-    height: 4px;
+    width: 210px;
+    height: 6px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.24);
     outline: none;
     cursor: pointer;
 }
@@ -601,11 +785,11 @@ select:focus {
 .glass-scrubber::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: #FFFFFF;
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
     cursor: pointer;
     transition: transform 0.15s ease;
 }
@@ -615,8 +799,8 @@ select:focus {
 }
 
 .glass-scrubber::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     border: none;
     border-radius: 50%;
     background: #FFFFFF;
@@ -624,48 +808,50 @@ select:focus {
 }
 
 .time-readout {
-    font-size: 0.75rem;
+    font-size: 0.84rem;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
-    color: var(--text-secondary);
-    min-width: 72px;
+    color: rgba(255, 255, 255, 0.78);
+    min-width: 84px;
     text-align: center;
 }
 
 .dock-divider {
     width: 1px;
-    height: 18px;
-    background: rgba(255, 255, 255, 0.14);
+    height: 24px;
+    background: rgba(255, 255, 255, 0.16);
     margin: 0 2px;
 }
 
 .dock-action-btn {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
     color: var(--text-primary);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
-    padding: 6px 14px;
+    padding: 10px 18px;
     font-family: inherit;
-    font-size: 0.78rem;
+    font-size: 0.88rem;
     font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     transition: all 0.2s ease;
 }
 
 .dock-action-btn:hover {
-    background: rgba(255, 214, 10, 0.16);
-    border-color: rgba(255, 214, 10, 0.55);
+    background: rgba(255, 214, 10, 0.18);
+    border-color: rgba(255, 214, 10, 0.6);
     color: #FFFFFF;
+    transform: translateY(-1px);
 }
 
 /* ------------------------------------------- */
 /* --- 8. FOOTER & RESPONSIVE              --- */
 /* ------------------------------------------- */
 footer {
-    padding: 18px 0 6px 0;
-    font-size: 0.76rem;
+    padding: 12px 0 4px 0;
+    font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.36);
     text-align: center;
 }
@@ -674,9 +860,9 @@ footer p {
     margin: 0;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 980px) {
     #wrapper {
-        padding: 16px;
+        padding: 14px;
     }
     #container {
         flex-direction: column;
@@ -692,10 +878,10 @@ footer p {
     .glass-dock {
         flex-wrap: wrap;
         justify-content: center;
-        border-radius: 18px;
+        border-radius: 20px;
     }
     .glass-scrubber {
-        width: 110px;
+        width: 140px;
     }
     .hover-tools {
         opacity: 1;
