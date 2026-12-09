@@ -3,27 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenFrame - SafeZone Checker</title>
+    <title>OpenFrame — Open Partners SafeZone Checker</title>
     
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/Lark_Frame.png"> 
     
+    <!-- Google Fonts: Anton (Condensed Display) & Poppins (Clean UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Ambient Open Partners Brand Glows -->
+    <div class="brand-glow glow-magenta"></div>
+    <div class="brand-glow glow-amber"></div>
+
     <div id="wrapper">
         <header>
             <img src="assets/OpenFrame_Logo.png" alt="OpenFrame Logo" class="header-logo">
-            <h1>SafeZone Checker</h1>
+            <h1>SAFEZONE CHECKER</h1>
         </header>
 
         <div id="page-content">
             <div id="container">
                 <aside id="sidebar">
-                    <h2>Options</h2>
+                    <h2>CONTROLS</h2>
                     
                     <label>1. Select Your Platform:</label>
                     <div id="platform-chips" class="chip-container">
@@ -45,11 +51,11 @@
                     
                     <hr>
 
-                    <label>3. Upload Your Design:</label>
+                    <label>3. Upload Your Content:</label>
                     <div class="upload-container">
-                        <label for="image-upload" class="custom-upload-button">Browse...</label> 
+                        <label for="image-upload" class="custom-upload-button">Upload Content...</label> 
                         <input type="file" id="image-upload" accept="image/*,video/*">
-                        <p id="file-status" class="hint file-truncate">No file selected.</p>
+                        <p id="file-status" class="hint file-truncate">Please select your file.</p>
                     </div>
                     
                     <button id="reset-button" class="reset-button">Reset OpenFrame</button>
@@ -57,22 +63,22 @@
 
                 <main id="editor-area">
                     <div id="image-frame">
-                        <div id="media-container">
-                            </div>
+                        <div id="media-container"></div>
                         
                         <img id="safezone-overlay" src="" alt="Safe Zone Overlay" style="display: none;">
                         
                         <div id="initial-placeholder">
-                            <p>Welcome to OpenFrame!</p>
-                            <p class="small-text">Select a platform and format to get started</p>
+                            <p class="display-title">WELCOME TO OPENFRAME</p>
+                            <p class="small-text">Select a platform, choose a format, and upload creative to check safe zones.</p>
                         </div>
                     </div>
                     
+                    <!-- Video Player Controls -->
                     <div id="video-controls" style="display: none;">
-                        <button id="mute-button" data-muted="true" class="control-button">
+                        <button id="mute-button" data-muted="true" class="control-button" title="Mute / Unmute">
                             <img src="assets/mute.svg" alt="Mute/Unmute" class="control-icon mute-icon">
                         </button>
-                        <button id="play-pause-button" data-state="play" class="control-button">
+                        <button id="play-pause-button" data-state="play" class="control-button" title="Play / Pause">
                             <img id="play-icon" src="assets/play.svg" alt="Play" class="control-icon play-pause-icon">
                             <img id="pause-icon" src="assets/pause.svg" alt="Pause" class="control-icon play-pause-icon" style="display: none;">
                         </button>
@@ -83,9 +89,9 @@
     </div>
 
     <footer>
-        <p>&copy; 2025 Open Partners. All rights reserved.</p>
+        <p>&copy; 2026 Open Partners. All rights reserved.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
